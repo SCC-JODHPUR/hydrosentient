@@ -1,0 +1,35 @@
+# Render Blueprint — HydroSentient Backend Services
+# Deploy both services from a single repo
+
+services:
+  # ─── AI_Water (FastAPI / Python) ────────────────────────────
+  - type: web
+    name: hydrosentient-ai
+    runtime: python
+    rootDir: AI_Water
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.api.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: HF_TOKEN
+        sync: false          # set manually in Render dashboard
+      - key: API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+
+  # ─── Backend Middleware (Express.js / Node) ─────────────────
+  - type: web
+    name: hydrosentient-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: node dist/server.js
+    envVars:
+      - key: AI_API_BASE_URL
+        sync: false          # internal Render URL of AI_Water service
+      - key: AI_API_KEY
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false          # your Vercel frontend URL

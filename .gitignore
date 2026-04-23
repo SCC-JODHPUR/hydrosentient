@@ -1,0 +1,66 @@
+# ========================================
+# Backend HydroSentient - Full Stack
+# ========================================
+
+# ─── Environment Variables ───────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Python (AI_Water) ───────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+# *.pkl — tracked via Git LFS (see .gitattributes)
+*.joblib
+
+# ─── Node.js (Backend + Frontend) ────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+bun.lockb
+
+# ─── Build outputs ───────────────────────
+dist/
+build/
+*.tsbuildinfo
+.vite/
+.next/
+out/
+
+# ─── IDE / Editor ────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ─── Logs ────────────────────────────────
+logs/
+*.log
+
+# ─── OS ──────────────────────────────────
+Thumbs.db
+desktop.ini
+
+# ─── Test coverage ───────────────────────
+coverage/
+.nyc_output/
+*.lcov
+
+# ─── Misc ────────────────────────────────
+.cache/
+.temp/
+tmp/
